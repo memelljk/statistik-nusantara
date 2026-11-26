@@ -33,7 +33,7 @@ function fmtTick(v) {
 
 function chartFrame(points, opts) {
   const W = 760;
-  const H = 280;
+  const H = 200;
   const padL = 56;
   const padR = 14;
   const padT = 18;
@@ -49,9 +49,10 @@ function chartFrame(points, opts) {
   const x = (i) => padL + (i * (W - padL - padR)) / Math.max(1, points.length - 1);
   const y = (v) => padT + ((max - v) * (H - padT - padB)) / (max - min);
   let grid = "";
+  let yticks = "";
   for (const t of ticks) {
     grid += `<line x1="${padL}" y1="${y(t)}" x2="${W - padR}" y2="${y(t)}" class="grid"/>`;
-    grid += `<text x="${padL - 8}" y="${y(t) + 4}" class="axis" text-anchor="end">${esc(fmtTick(t))}</text>`;
+    yticks += `<text x="${padL - 8}" y="${y(t) + 4}" class="axis" text-anchor="end">${esc(fmtTick(t))}</text>`;
   }
   let xlabels = "";
   points.forEach((p, i) => {
@@ -59,7 +60,7 @@ function chartFrame(points, opts) {
       xlabels += `<text x="${x(i)}" y="${H - 10}" class="axis" text-anchor="middle">${p.year}</text>`;
     }
   });
-  return { W, H, x, y, grid, xlabels, padL, padR, padT, padB };
+  return { W, H, x, y, grid, yticks, xlabels, padL, padR, padT, padB };
 }
 
 // A line chart with a dot and a value label on every point.
@@ -72,7 +73,7 @@ function lineChart(points, opts) {
     dots += `<circle cx="${f.x(i)}" cy="${f.y(p.value)}" r="${hl ? 6 : 4}" class="${hl ? "dot-hl" : "dot"}"/>`;
     dots += `<text x="${f.x(i)}" y="${f.y(p.value) - 10}" class="vlabel" text-anchor="middle">${esc(fmtTick(p.value))}</text>`;
   });
-  return `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(opts.aria || "Line chart")}" preserveAspectRatio="xMidYMid meet">${f.grid}<path d="${line}" class="line" fill="none"/>${dots}${f.xlabels}</svg>`;
+  return `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(opts.aria || "Line chart")}" preserveAspectRatio="xMidYMid meet">${f.grid}<path d="${line}" class="line" fill="none"/>${dots}${f.yticks}${f.xlabels}</svg>`;
 }
 
 // A bar chart with a value label on every bar. Bars below zero hang down.
@@ -92,7 +93,7 @@ function barChart(points, opts) {
     bars += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" class="${p.value < 0 ? "bar-neg" : hl ? "bar-hl" : "bar"}"/>`;
     bars += `<text x="${cx}" y="${(top - 6).toFixed(1)}" class="vlabel" text-anchor="middle">${esc(fmtTick(p.value))}</text>`;
   });
-  return `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(opts.aria || "Bar chart")}" preserveAspectRatio="xMidYMid meet">${f.grid}${bars}${f.xlabels}</svg>`;
+  return `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(opts.aria || "Bar chart")}" preserveAspectRatio="xMidYMid meet">${f.grid}${bars}${f.yticks}${f.xlabels}</svg>`;
 }
 
 // A compact horizontal bar list for the biggest provinces.

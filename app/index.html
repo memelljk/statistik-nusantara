@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik Nusantara — Indonesia in Numbers</title>
+<meta name="description" content="Indonesia in numbers: population, economy, jobs, health and education, with every figure sourced and dated. An original national statistics site.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="23" cy="23" r="22" fill="#d9a441"/>
+        <g fill="#0f3d2e">
+          <ellipse cx="14" cy="20" rx="6" ry="3.4"/>
+          <ellipse cx="26" cy="15" rx="5" ry="3"/>
+          <ellipse cx="31" cy="25" rx="6.5" ry="3.2"/>
+          <ellipse cx="18" cy="30" rx="4.5" ry="2.6"/>
+          <ellipse cx="36" cy="15" rx="2.4" ry="1.6"/>
+        </g>
+      </svg>
+      <span>
+        <span class="brand-name">Statistik Nusantara</span><br>
+        <span class="brand-tag">Indonesia in numbers — every figure sourced and dated</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#/" data-route="">Overview</a>
+      <a href="#/population" data-route="population">Population</a>
+      <a href="#/economy" data-route="economy">Economy</a>
+      <a href="#/employment" data-route="employment">Jobs</a>
+      <a href="#/health" data-route="health">Health</a>
+      <a href="#/education" data-route="education">Education</a>
+      <a href="#/regions" data-route="regions">Provinces</a>
+      <a href="#/sources" data-route="sources">Sources</a>
+    </nav>
+  </div>
+</header>
+<main class="page" id="view" aria-live="polite"></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <strong>Statistik Nusantara</strong> — an original national statistics site for Indonesia.
+    Every figure names its source and year; see the <a href="#/sources">Sources</a> page for the full list.
+    Figures are rounded from the published sources. Built as static files: no account, no tracking, no network requests.
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
